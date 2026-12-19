@@ -1,0 +1,88 @@
+{
+  "row_counts": {
+    "2023": 6250,
+    "2024_validation": 7900,
+    "2023_2024_development": 14150,
+    "2025_holdout": 10850,
+    "sites": 650
+  },
+  "breach_prevalence": {
+    "2023": 0.09776,
+    "2024": 0.10177215189873418,
+    "2025": 0.09972350230414746
+  },
+  "thresholds_selected_on_2024": {
+    "logistic": 0.1809431704638894,
+    "random_forest": 0.15346907182769232
+  },
+  "approved_features": [
+    "Fault_Category",
+    "Severity",
+    "Vendor_MTTR_Profile"
+  ],
+  "excluded_outcome_fields": [
+    "Resolution_Type",
+    "Resolution_Minutes",
+    "SLA_Target_Minutes",
+    "SLA_Breach",
+    "Escalation",
+    "Dispatch_Required",
+    "Dispatch_Cost",
+    "Estimated_Operational_Cost",
+    "Estimated_Service_Impact_Cost",
+    "Estimated_Total_Incident_Cost",
+    "Repeat_Fault",
+    "Customers_Impacted"
+  ],
+  "negative_control_features": [
+    "Sampling_Probability",
+    "Sampling_Weight",
+    "Customer_Base",
+    "Site_Criticality",
+    "Site_Type",
+    "Power_Backup",
+    "Zone"
+  ],
+  "site_sampling_correlations": {
+    "Incident_Count": {
+      "Incident_Count": 1.0,
+      "Sampling_Probability": 0.9887,
+      "Sampling_Weight": 0.9887,
+      "Customer_Base": 0.9711
+    },
+    "Sampling_Probability": {
+      "Incident_Count": 0.9887,
+      "Sampling_Probability": 1.0,
+      "Sampling_Weight": 1.0,
+      "Customer_Base": 0.9827
+    },
+    "Sampling_Weight": {
+      "Incident_Count": 0.9887,
+      "Sampling_Probability": 1.0,
+      "Sampling_Weight": 1.0,
+      "Customer_Base": 0.9827
+    },
+    "Customer_Base": {
+      "Incident_Count": 0.9711,
+      "Sampling_Probability": 0.9827,
+      "Sampling_Weight": 0.9827,
+      "Customer_Base": 1.0
+    }
+  },
+  "negative_control_holdout_metrics": [
+    {
+      "Model": "site_negative_control_only",
+      "ROC_AUC": 0.5046708877000005,
+      "PR_AUC": 0.10102861913657435,
+      "Brier": 0.08988400301285197
+    }
+  ],
+  "limitations": [
+    "Synthetic dataset; results do not establish real-world Airtel SLA prediction.",
+    "SLA_Breach is deterministically derived from Resolution_Minutes > SLA_Target_Minutes.",
+    "Resolution_Type and Severity participate in the generation of resolution time and SLA target.",
+    "Fault_Category and Severity are assumed to be available at incident registration; confirm this assumption for any real operational use.",
+    "Vendor_MTTR_Profile is treated as registration-time context; this availability assumption must be validated.",
+    "2025 is a holdout for this modelling extension only, not an untouched holdout for the entire portfolio history."
+  ]
+}

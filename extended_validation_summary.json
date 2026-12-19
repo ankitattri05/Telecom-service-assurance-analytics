@@ -1,0 +1,36 @@
+{
+  "2025_rows": 10850,
+  "2025_breaches": 1082,
+  "2025_prevalence": 0.09972350230414746,
+  "final_train_rows": 14113,
+  "final_train_breaches": 1414,
+  "thresholds_selected_on_2024H2": {
+    "Vendor_MTTR_Profile": 0.2252655206786126,
+    "VendorTech_ID": 0.19538668215367083
+  },
+  "vendor_id_profile_one_to_one": true,
+  "bootstrap_replicates": 500,
+  "bootstrap_seed": 42,
+  "folds": [
+    {
+      "name": "2023_train_to_2024H1",
+      "train_rows": 6221,
+      "train_breaches": 607,
+      "validation_rows": 3925,
+      "validation_breaches": 400
+    },
+    {
+      "name": "expanding_to_2024H2",
+      "train_rows": 10138,
+      "train_breaches": 1007,
+      "validation_rows": 3975,
+      "validation_breaches": 404
+    }
+  ],
+  "limitations": [
+    "Synthetic target is generated from resolution-time and SLA-target rules; not real operational prediction.",
+    "Fault_Category and Severity availability at registration is an explicit assumption.",
+    "VendorTech_ID and Vendor_MTTR_Profile are equivalent identifiers in this dataset, so sensitivity comparison is not independent evidence.",
+    "2025 is a holdout for this modelling extension only, not untouched for all portfolio exploration."
+  ]
+}
